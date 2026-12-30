@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema Assistência — OS, PDV, estoque e financeiro num programa só</title>
+<meta name="description" content="Programa para Windows para assistências técnicas e empresas de serviços: ordem de serviço, PDV, estoque, clientes e financeiro. Teste 7 dias grátis.">
+<!--
+  ANTES DE PUBLICAR, TROCAR:
+  1) WhatsApp de vendas já configurado: (67) 99813-5279.
+  2) Preços aprovados: R$ 49,90/mês e R$ 399/ano.
+-->
+<style>
+  :root{--azul:#0b3d91;--azul2:#1256c9;--verde:#1faa55;--fundo:#f6f8fc;--texto:#17233b;--muted:#5a6a86;--card:#fff;--borda:#dbe4f2}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--texto);background:var(--fundo);line-height:1.55}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  header{background:linear-gradient(135deg,var(--azul),var(--azul2));color:#fff;padding:64px 0 56px;text-align:center}
+  header .tag{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:6px 14px;border-radius:999px;font-size:14px;margin-bottom:18px}
+  header h1{font-size:clamp(28px,5vw,44px);line-height:1.15;max-width:820px;margin:0 auto 16px}
+  header p{font-size:clamp(16px,2.4vw,20px);opacity:.94;max-width:720px;margin:0 auto 28px}
+  .cta{display:inline-block;background:var(--verde);color:#fff;font-weight:700;font-size:18px;padding:16px 30px;border-radius:12px;text-decoration:none;box-shadow:0 8px 22px rgba(0,0,0,.22)}
+  .cta:hover{filter:brightness(1.07)}
+  .cta small{display:block;font-weight:500;font-size:13px;opacity:.92;margin-top:2px}
+  section{padding:52px 0}
+  h2{font-size:clamp(23px,3.6vw,32px);text-align:center;margin-bottom:12px}
+  .sub{text-align:center;color:var(--muted);max-width:680px;margin:0 auto 34px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--borda);border-radius:14px;padding:22px}
+  .card h3{font-size:18px;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:15px}
+  .dores{background:#fff;border-top:1px solid var(--borda);border-bottom:1px solid var(--borda)}
+  .dores ul{max-width:680px;margin:0 auto;list-style:none}
+  .dores li{padding:10px 0 10px 34px;position:relative;border-bottom:1px solid var(--borda)}
+  .dores li:last-child{border-bottom:none}
+  .dores li::before{content:"✕";position:absolute;left:4px;color:#c0392b;font-weight:700}
+  .passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;counter-reset:passo}
+  .passo{background:var(--card);border:1px solid var(--borda);border-radius:14px;padding:22px;text-align:center}
+  .passo::before{counter-increment:passo;content:counter(passo);display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--azul2);color:#fff;font-weight:700;margin-bottom:12px}
+  .precos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;max-width:760px;margin:0 auto}
+  .preco{background:var(--card);border:2px solid var(--borda);border-radius:16px;padding:28px;text-align:center}
+  .preco.destaque{border-color:var(--verde);position:relative}
+  .preco .selo{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--verde);color:#fff;font-size:13px;font-weight:700;padding:4px 14px;border-radius:999px;white-space:nowrap}
+  .preco .valor{font-size:38px;font-weight:800;margin:10px 0 2px}
+  .preco .detalhe{color:var(--muted);font-size:14px;margin-bottom:16px}
+  .preco ul{list-style:none;text-align:left;font-size:15px}
+  .preco li{padding:6px 0 6px 26px;position:relative}
+  .preco li::before{content:"✓";position:absolute;left:2px;color:var(--verde);font-weight:700}
+  .faq{max-width:760px;margin:0 auto}
+  .faq details{background:var(--card);border:1px solid var(--borda);border-radius:12px;padding:16px 20px;margin-bottom:10px}
+  .faq summary{font-weight:700;cursor:pointer}
+  .faq p{color:var(--muted);margin-top:8px;font-size:15px}
+  .final{background:linear-gradient(135deg,var(--azul),var(--azul2));color:#fff;text-align:center;padding:56px 0}
+  .final h2{color:#fff}
+  .final p{opacity:.94;max-width:620px;margin:0 auto 26px}
+  footer{padding:26px 0;text-align:center;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="tag">Para assistências técnicas e empresas de serviços</span>
+    <h1>Pare de controlar OS, venda e estoque no caderno</h1>
+    <p>Ordem de serviço, PDV, estoque de peças, clientes e financeiro num programa só, no computador da sua loja. Instala, testa 7 dias grátis e só paga se fizer sentido.</p>
+    <a class="cta" href="https://wa.me/5567998135279?text=Oi!%20Quero%20testar%20o%20Sistema%20Assist%C3%AAncia%20por%207%20dias%20gr%C3%A1tis.">Quero testar 7 dias grátis<small>Chamar no WhatsApp — sem cartão, sem compromisso</small></a>
+  </div>
+</header>
+
+<section class="dores">
+  <div class="wrap">
+    <h2>Isso acontece na sua loja?</h2>
+    <p class="sub">Se você marcou mentalmente pelo menos dois itens, o sistema foi feito para você.</p>
+    <ul>
+      <li>Cliente cobra o aparelho e você demora para achar a OS e onde ele está</li>
+      <li>Serviço atrasa e você só percebe quando o cliente reclama</li>
+      <li>Acaba a peça bem na hora da venda, porque ninguém controlava o estoque</li>
+      <li>No fim do mês, não sabe ao certo quanto entrou, quanto saiu e quanto lucrou</li>
+      <li>Comissão do técnico vira conta de cabeça e discussão</li>
+      <li>Orçamento aprovado no WhatsApp se perde no meio das conversas</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>O que o sistema faz por você</h2>
+    <p class="sub">Tudo no mesmo programa, com os textos e checklists do seu ramo: assistência de celular/informática, elétrica, ar-condicionado, encanamento, oficina ou outro.</p>
+    <div class="grid">
+      <div class="card"><h3>Ordens de serviço completas</h3><p>Checklist de entrada, etiqueta da OS, alerta de serviço atrasado, busca rápida de cliente e aparelho, e OS externa com endereço e taxa de deslocamento.</p></div>
+      <div class="card"><h3>PDV de verdade</h3><p>Produto e serviço na mesma venda, pagamento dividido (Pix + cartão), desconto, cliente rápido, atalhos de teclado e suspender/recuperar venda.</p></div>
+      <div class="card"><h3>Estoque sob controle</h3><p>Cadastro de peças e produtos, baixa automática na venda e importação/exportação por planilha CSV para não digitar tudo na mão.</p></div>
+      <div class="card"><h3>Financeiro claro</h3><p>Entradas, saídas e resultado do mês sem planilha paralela. Você sabe quanto a loja realmente fez.</p></div>
+      <div class="card"><h3>Comissão sem briga</h3><p>Comissão dos técnicos calculada a partir das OS, com relatório por período pronto para conferir e pagar.</p></div>
+      <div class="card"><h3>No seu computador</h3><p>Programa para Windows com banco de dados local na loja e atualizações automáticas. Seus dados continuam os mesmos depois do teste.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="dores">
+  <div class="wrap">
+    <h2>Como funciona o teste</h2>
+    <p class="sub">Sem cartão, sem instalação complicada e sem perder seus dados se decidir continuar.</p>
+    <div class="passos">
+      <div class="passo"><h3>Chame no WhatsApp</h3><p>Você conta seu ramo e recebe o instalador com a chave de teste de 7 dias.</p></div>
+      <div class="passo"><h3>Instale no PC da loja</h3><p>Escolha o ramo da empresa e ele já vem com serviços e checklist do seu tipo de negócio.</p></div>
+      <div class="passo"><h3>Use de verdade</h3><p>Cadastre clientes, abra OS reais e venda no PDV durante os 7 dias.</p></div>
+      <div class="passo"><h3>Decida sem pressão</h3><p>Gostou? Pague no Pix e receba a chave definitiva. Não gostou? Não paga nada.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Preço simples, sem surpresa</h2>
+    <p class="sub">Menos que o lucro de uma troca de tela por mês. Atualizações inclusas enquanto a licença estiver ativa.</p>
+    <div class="precos">
+      <div class="preco">
+        <h3>Mensal</h3>
+        <div class="valor">R$ 49,90</div>
+        <div class="detalhe">por mês, por computador</div>
+        <ul>
+          <li>Teste de 7 dias grátis antes</li>
+          <li>OS, PDV, estoque e financeiro</li>
+          <li>Atualizações automáticas</li>
+          <li>Pagamento no Pix</li>
+        </ul>
+      </div>
+      <div class="preco destaque">
+        <span class="selo">Mais econômico</span>
+        <h3>Anual</h3>
+        <div class="valor">R$ 399</div>
+        <div class="detalhe">por ano, por computador — equivale a R$ 33,25/mês</div>
+        <ul>
+          <li>Teste de 7 dias grátis antes</li>
+          <li>OS, PDV, estoque e financeiro</li>
+          <li>Atualizações automáticas</li>
+          <li>Pagamento no Pix</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dores">
+  <div class="wrap">
+    <h2>Perguntas frequentes</h2>
+    <div class="faq">
+      <details><summary>Precisa de internet para trabalhar?</summary><p>O banco de dados fica no computador da loja, então o trabalho do dia a dia não depende de conexão. A internet é usada para ativação da licença e atualizações.</p></details>
+      <details><summary>Roda em computador fraco de balcão?</summary><p>Ele foi feito para o PC comum de loja. E o teste de 7 dias serve justamente para você confirmar isso na sua máquina antes de pagar qualquer coisa.</p></details>
+      <details><summary>Perco meus dados quando o teste acaba?</summary><p>Não. Ao ativar a licença definitiva, clientes, OS, produtos e financeiro cadastrados no teste continuam exatamente como estavam.</p></details>
+      <details><summary>Serve para o meu ramo?</summary><p>Na instalação você escolhe o ramo — assistência de celular/informática, elétrica, ar-condicionado, encanamento, oficina ou outro — e os textos, checklist e serviços sugeridos se adaptam ao seu negócio.</p></details>
+      <details><summary>Como pago?</summary><p>No Pix. Assim que o pagamento é confirmado, você recebe a chave de licença definitiva para ativar no programa.</p></details>
+    </div>
+  </div>
+</section>
+
+<div class="final">
+  <div class="wrap">
+    <h2>Teste 7 dias na sua loja, sem pagar nada</h2>
+    <p>Instale, abra suas OS de verdade e veja a diferença na primeira semana. Se não fizer sentido, você não paga e não fica devendo nada.</p>
+    <a class="cta" href="https://wa.me/5567998135279?text=Oi!%20Quero%20testar%20o%20Sistema%20Assist%C3%AAncia%20por%207%20dias%20gr%C3%A1tis.">Pedir meu teste grátis no WhatsApp</a>
+  </div>
+</div>
+
+<footer>Sistema Assistência — programa para assistências técnicas e empresas de serviços técnicos.</footer>
+
+</body>
+</html>

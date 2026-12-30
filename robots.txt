@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sistema-assist.vercel.app/sitemap.xml
